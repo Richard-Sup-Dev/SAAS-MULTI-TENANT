@@ -1,0 +1,8 @@
+graph TD
+  subgraph Multi-Tenant
+    A[Usuário] -->|Login| B[Middleware Auth]
+    B -->|Identifica Empresa| C[Middleware Tenant]
+    C -->|Valida Plano| D[Middleware Plan]
+    D -->|Permissões| E[Controllers/Services]
+    E -->|Acesso Dados| F[(Prisma/PostgreSQL)]
+  end

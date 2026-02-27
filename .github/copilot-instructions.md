@@ -1,0 +1,14 @@
+- [ ] Planejar estrutura do projeto SaaS multi-tenant
+- [ ] Scaffoldar backend Express com Prisma e JWT
+- [ ] Scaffoldar frontend Next.js
+- [ ] Configurar Docker para dev
+- [ ] Implementar modelos e migrations Prisma
+- [ ] Implementar autenticação JWT e middlewares
+- [ ] CRUD de empresas, usuários, clientes e tarefas
+- [ ] Implementar dashboard de métricas
+- [ ] Implementar controle de permissões e planos
+- [ ] Adicionar logs/ações e diferenciais
+- [ ] Documentar API (Swagger)
+- [ ] Criar layout moderno e responsivo no frontend
+- [ ] Testar e validar isolamento multi-tenant
+- [ ] Preparar README e documentação final

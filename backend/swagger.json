@@ -1,0 +1,201 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"title": "SaaS Multi-Tenant API",
+		"version": "1.0.0",
+		"description": "API para gestão multi-tenant com autenticação JWT, CRUD de empresas, usuários, clientes, tarefas, dashboard e planos."
+	},
+	"servers": [
+		{ "url": "http://localhost:4000" }
+	],
+	"components": {
+		"securitySchemes": {
+			"bearerAuth": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "JWT"
+			}
+		}
+	},
+	"paths": {
+		"/auth/login": {
+			"post": {
+				"summary": "Login de usuário",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"email": { "type": "string" },
+									"password": { "type": "string" }
+								},
+								"required": ["email", "password"]
+							},
+							"example": { "email": "admin@empresa.com", "password": "admin123" }
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Login bem-sucedido",
+						"content": {
+							"application/json": {
+								"example": { "token": "<jwt-token>" }
+							}
+						}
+					},
+					"401": { "description": "Credenciais inválidas" }
+				}
+			}
+		},
+		"/dashboard/metrics": {
+			"get": {
+				"summary": "Métricas do dashboard",
+				"security": [{ "bearerAuth": [] }],
+				"responses": {
+					"200": {
+						"description": "Métricas da empresa",
+						"content": {
+							"application/json": {
+								"example": {
+									"totalClients": 10,
+									"totalTasks": 20,
+									"openTasks": 5,
+									"completedTasks": 15
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/companies": {
+			"get": {
+				"summary": "Listar empresas",
+				"security": [{ "bearerAuth": [] }],
+				"responses": {
+					"200": {
+						"description": "Lista de empresas",
+						"content": {
+							"application/json": {
+								"example": [
+									{ "id": "uuid", "name": "Empresa 1", "planId": "uuid" }
+								]
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"summary": "Criar empresa",
+				"security": [{ "bearerAuth": [] }],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": { "type": "string" },
+									"planId": { "type": "string" }
+								},
+								"required": ["name", "planId"]
+							},
+							"example": { "name": "Empresa Nova", "planId": "uuid" }
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Empresa criada",
+						"content": {
+							"application/json": {
+								"example": { "id": "uuid", "name": "Empresa Nova", "planId": "uuid" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/health": {
+			"get": {
+				"summary": "Healthcheck geral",
+				"responses": {
+					"200": { "description": "OK", "content": { "application/json": { "example": { "status": "ok" } } } }
+				}
+			}
+		},
+		"/health/liveness": {
+			"get": {
+				"summary": "Liveness probe",
+				"responses": {
+					"200": { "description": "App está vivo", "content": { "application/json": { "example": { "status": "alive" } } } }
+				}
+			}
+		},
+		"/health/readiness": {
+			"get": {
+				"summary": "Readiness probe",
+				"responses": {
+					"200": { "description": "App e banco prontos", "content": { "application/json": { "example": { "status": "ready" } } } },
+					"500": { "description": "App não está pronto" }
+				}
+			}
+		},
+		"/public/companies": {
+			"get": {
+				"summary": "Listar empresas públicas",
+				"description": "Retorna lista de empresas (id, name) para consulta pública.",
+				"responses": {
+					"200": {
+						"description": "Lista de empresas",
+						"content": {
+							"application/json": {
+								"example": [
+									{ "id": "uuid", "name": "Empresa 1" }
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"/public/plans": {
+			"get": {
+				"summary": "Listar planos públicos",
+				"description": "Retorna lista de planos disponíveis (id, name, price, description).",
+				"responses": {
+					"200": {
+						"description": "Lista de planos",
+						"content": {
+							"application/json": {
+								"example": [
+									{ "id": "uuid", "name": "Basic", "price": 0, "description": "Plano gratuito" }
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"/public/status": {
+			"get": {
+				"summary": "Status público da API",
+				"description": "Endpoint público para healthcheck externo.",
+				"responses": {
+					"200": {
+						"description": "Status da API",
+						"content": {
+							"application/json": {
+								"example": { "status": "ok", "timestamp": "2026-02-24T12:00:00Z" }
+							}
+						}
+					}
+				}
+			}
+		}
+		}
+	}
+}

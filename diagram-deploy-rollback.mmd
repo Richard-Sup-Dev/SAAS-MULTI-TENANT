@@ -1,0 +1,6 @@
+graph TD
+  A[DevOps] -->|CI/CD| B[GitHub Actions]
+  B -->|Deploy| C[deploy.sh]
+  C -->|Docker Compose| D[Serviços SaaS]
+  B -->|Rollback| E[rollback.sh]
+  E -->|Docker Compose (rollback)| F[Imagens :previous]

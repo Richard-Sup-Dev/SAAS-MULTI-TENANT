@@ -1,0 +1,59 @@
+/* Gradientes e glass effect para cards e botões arco-íris */
+.rainbow-blue {
+  background: linear-gradient(120deg, #2193b0 0%, #6dd5ed 100%);
+  box-shadow: 0 4px 32px 0 rgba(33,147,176,0.15);
+}
+.rainbow-yellow {
+  background: linear-gradient(120deg, #f7971e 0%, #ffd200 100%);
+  box-shadow: 0 4px 32px 0 rgba(247,151,30,0.15);
+}
+.rainbow-purple {
+  background: linear-gradient(120deg, #a770ef 0%, #f6d365 100%);
+  box-shadow: 0 4px 32px 0 rgba(167,112,239,0.15);
+}
+.rainbow-green {
+  background: linear-gradient(120deg, #11998e 0%, #38ef7d 100%);
+  box-shadow: 0 4px 32px 0 rgba(17,153,142,0.15);
+}
+
+.glass-card {
+  backdrop-filter: blur(8px) saturate(120%);
+  background-blend-mode: lighten;
+  border-radius: 1.25rem;
+  border: 1.5px solid rgba(255,255,255,0.10);
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.18);
+  background-color: rgba(255,255,255,0.08);
+}
+
+.card-glow {
+  box-shadow: 0 0 24px 4px rgba(255,255,255,0.10), 0 8px 32px 0 rgba(0,0,0,0.18);
+}
+
+.icon-bg-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 2px 12px 0 rgba(0,0,0,0.12);
+  font-size: 2.2rem;
+  margin-right: 0.5rem;
+}
+.icon-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  margin-right: 0.5rem;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
+  font-size: 1.5rem;
+}
+.rainbow-blue.icon-bg { background: linear-gradient(120deg, #2193b0 0%, #6dd5ed 100%); color: #fff; }
+.rainbow-yellow.icon-bg { background: linear-gradient(120deg, #f7971e 0%, #ffd200 100%); color: #fff; }
+.rainbow-purple.icon-bg { background: linear-gradient(120deg, #a770ef 0%, #f6d365 100%); color: #fff; }
+.rainbow-green.icon-bg { background: linear-gradient(120deg, #11998e 0%, #38ef7d 100%); color: #fff; }

@@ -1,0 +1,19 @@
+graph TD
+  subgraph SaaS Multi-Tenant
+    A[Usuário/Admin] -->|Login/Signup| B(Frontend Next.js)
+    B -->|API REST| C(Backend Express)
+    C -->|ORM| D[(PostgreSQL)]
+    C -->|Logs/Monitoramento| E[Prometheus/Grafana]
+    C -->|Backup/Restore| F[Scripts backup.sh/restore.sh]
+    C -->|Retenção| G[Script runRetention.ts]
+    C -->|Billing| H[Serviço Billing]
+    C -->|White-label| I[Customização]
+    C -->|Feature Flags| J[Ativação dinâmica]
+    C -->|Export| K[Logs/Relatórios]
+    C -->|i18n| L[Internacionalização]
+    C -->|Webhook| M[Webhooks/Notificações]
+    C -->|Swagger| N[Documentação API]
+    C -->|CI/CD| O[GitHub Actions]
+    O -->|Deploy| P[Docker Compose]
+    P -->|Rollback| Q[rollback.sh]
+  end

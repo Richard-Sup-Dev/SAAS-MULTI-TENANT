@@ -1,0 +1,11 @@
+# docker-compose.rollback.yml
+# This override file is used for rollback, referencing previous stable images.
+# Tag your previous stable images as ':previous' for each service.
+
+version: '3.8'
+services:
+  backend:
+    image: yourrepo/saas-backend:previous
+  frontend:
+    image: yourrepo/saas-frontend:previous
+  # Add other services as needed, e.g., monitoring, worker, etc.
