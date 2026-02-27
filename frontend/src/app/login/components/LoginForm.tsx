@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Mail, Lock, Loader2, ArrowRight } from "lucide-react";
 
@@ -23,10 +24,14 @@ export default function LoginForm({
   setEmail, 
   setPassword 
 }: LoginFormProps) {
-  
+  const router = useRouter();
   const itemVariants = {
     hidden: { opacity: 0, y: 15 },
     visible: { opacity: 1, y: 0 }
+  };
+
+  const handleForgotPassword = () => {
+    router.push("/recuperar-senha");
   };
 
   return (
@@ -103,7 +108,11 @@ export default function LoginForm({
             />
             Manter conectado
           </label>
-          <button type="button" className="text-sm font-black text-amber-300 uppercase tracking-tighter hover:text-amber-200 transition-opacity underline decoration-amber-500 decoration-2">
+          <button
+            type="button"
+            className="text-sm font-black text-amber-300 uppercase tracking-tighter hover:text-amber-200 transition-opacity underline decoration-amber-500 decoration-2"
+            onClick={handleForgotPassword}
+          >
             Recuperar Senha
           </button>
         </div>
